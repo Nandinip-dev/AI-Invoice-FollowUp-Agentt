@@ -1,0 +1,43 @@
+[
+  {
+    "invoice_id": "INV-001",
+    "customer_name": "ABC Technologies",
+    "customer_email": "accounts@abc.com",
+    "amount": 25000,
+    "currency": "INR",
+    "due_date": "2026-12-10",
+    "status": "unpaid",
+    "outstanding_amount": 25000
+  },
+  {
+    "invoice_id": "INV-002",
+    "customer_name": "XYZ Solutions",
+    "customer_email": "finance@xyz.com",
+    "amount": 15000,
+    "currency": "INR",
+    "due_date": "2027-01-15",
+    "status": "unpaid",
+    "outstanding_amount": 15000
+  },
+  {
+    "invoice_id": "INV-003",
+    "customer_name": "TechNova",
+    "customer_email": "billing@technova.com",
+    "amount": 35000,
+    "currency": "INR",
+    "due_date": "2026-11-20",
+    "status": "paid",
+    "outstanding_amount": 0
+  }
+  ,
+{
+  "invoice_id": "INV-004",
+  "customer_name": "Demo Test Company",
+  "customer_email": "demo@testcompany.com",
+  "amount": 18000,
+  "currency": "INR",
+  "due_date": "2026-12-01",
+  "status": "unpaid",
+  "outstanding_amount": 18000
+}
+]

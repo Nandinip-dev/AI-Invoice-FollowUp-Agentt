@@ -1,0 +1,40 @@
+
+services:
+  erp:
+    build: .
+    command: uvicorn mock_erp.server:app --host 0.0.0.0 --port 8001
+    ports:
+      - "8001:8001"
+    environment:
+      ERP_API_KEY: demo-secret-key
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+  agent:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      ERP_API_URL: http://erp:8001
+      ERP_API_KEY: demo-secret-key
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_AUTHORIZED_USER_ID: ${TELEGRAM_AUTHORIZED_USER_ID}
+      DATABASE_PATH: /app/data/invoice_agent.db
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      EMAIL_FROM: invoice-agent@demo.local
+    volumes:
+      - agent_data:/app/data
+    depends_on:
+      - erp
+      - mailpit
+
+volumes:
+  agent_data:
